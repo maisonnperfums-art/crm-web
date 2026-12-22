@@ -25,7 +25,8 @@ if(!TEST&&/(^|\.)maisonnparfums\.com$/.test(location.hostname)){
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2050557972229929');
+    var QUI={};try{if(CMD&&CMD.tel){var net=function(s){return String(s||'').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{M}\p{N} ]/gu,'').replace(/\s+/g,' ').trim()},mots=net(CMD.nom).split(' '),num=String(CMD.tel).replace(/\D/g,'').replace(/^00/,'').replace(/^(212)?0*(?=[5-7]\d{8}$)/,'212'),vil=net(String(CMD.ville||'').split(/\s+[–-]\s+/)[0]).replace(/ /g,'');QUI={country:'ma'};if(/^212[5-7]\d{8}$/.test(num))QUI.ph=num;if(mots[0])QUI.fn=mots[0];if(mots.length>1)QUI.ln=mots.slice(1).join(' ');if(vil)QUI.ct=vil}}catch(e){QUI={}}
+    fbq('init', '2050557972229929', QUI);
     fbq('track', 'PageView');
     
 ;if(NEUVE)fbq('track','Purchase',{value:+(window.MN&&MN.prix)||200,currency:'MAD',content_type:'product',content_name:'Pack 8 parfums',num_items:8},CMD.id?{eventID:CMD.id}:{});
