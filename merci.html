@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#04150d"><title>شكرًا على طلبك | Maison N</title>
 <script>window.MN={"prix":200,"phone":"","logo":"","v":"","r":""}</script>
+<script>/* prix, logo et photos choisis dans l’espace gestion */try{var LV=JSON.parse(localStorage.getItem('mn-live')).site,U='https://lxohrgqfvoawowfzeyjn.supabase.co/storage/v1/object/public/site/',I=function(i){return /^[\w-]+$/.test(i||'')?U+i:''};if(+LV.prix>0)MN.prix=+LV.prix;if(LV.phone)MN.phone=String(LV.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0(?=[5-7]\d{8}$)/,'212');MN.logo=I(LV.logo);MN.v=I(LV.vert);MN.r=I(LV.rouge)}catch(e){}</script>
 <script>/* La commande vient d’être passée : on la lit avant tout */
 var CMD=null,NEUVE=false,TEST=self!==top&&location.hash==='#ok';if(TEST)parent.postMessage('mn-ok','*');
 if(!TEST)try{var brut=null;try{brut=sessionStorage.getItem('mn-order')}catch(e){}
