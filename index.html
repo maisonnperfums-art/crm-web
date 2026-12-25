@@ -908,7 +908,8 @@ const EFF={van:['La vanille apporte une chaleur douce qui dure.','تضيف ال�
 for(const k in LONG)(STO[k]||(STO[k]={})).i=LONG[k];
 </script>
 <script>
-{
+/* une fonction, pas un simple bloc : Safari avant iOS 17 ne voit pas les données dans un bloc */
+(function(){
 /* SHEET : le même script Google Sheets que la page de commande maisonnparfums.com */
 /* les photos sont dans le dossier img du site ; ailleurs (essai sur téléphone), elles viennent du site */
 const IMGU=window.IMGU=/(^|\.)maisonnparfums\.com$/.test(location.hostname)?location.origin+'/img/':'https://maisonnparfums.com/img/';
@@ -2364,6 +2365,6 @@ addEventListener('claude:export',e=>e.detail.setRows('#grid',live().map(p=>({Par
 const ajout=()=>{try{const u=new URL(location.href),id=u.searchParams.get('ajout');if(!id)return;u.searchParams.delete('ajout');history.replaceState(null,'',u.pathname+u.search+u.hash);const p=byId(id);if(!p||p.off||!dispo(p)||pack.length>=MAX)return;pack.push(id);cart();ev('AddToCart',{content_name:p.n,value:Math.round(prix()/MAX),currency:'MAD'});$(pack.length>=MAX?'#pack':'#parfums').scrollIntoView()}catch{}};
 const route=()=>{if(location.hash==='#gestion')return void gestion();const p=byId(location.hash.slice(1));if(p)show(p)};addEventListener('hashchange',route);
 for(const[k,v]of[['--nx',SPN[0]],['--ny',SPN[1]],...(IMG.notes?[['--sheet',`url(${IMG.notes})`]]:[])])document.documentElement.style.setProperty(k,v);home();merge();pack=(Array.isArray(saved)?saved:[]).filter(i=>byId(i)&&!byId(i).off).slice(0,MAX);draw();visDebut();ajout();route();enDirect();setTimeout(()=>OPR('site_infos').then(o=>{RUP=new Set(o.rupture);villes(o.villes||[]);if(RUP.size){pack=pack.filter(i=>dispo(byId(i)));grid()}}).catch(()=>{}),300);
-}
+})();
 </script>
 <script>/* images des notes : une version légère tout de suite, puis la vraie dès qu’elle est prête */(()=>{const m=u=>document.documentElement.style.setProperty('--sheet','url('+u+')'),g=window.IMGU+'notes-2e952b.webp',v=()=>{const i=new Image;i.src=g;i.decode().then(()=>m(g)).catch(()=>{i.onload=()=>m(g)})};const sh=document.getElementById('shot');let ok=0;const go=()=>{if(!ok){ok=1;m(window.IMGU+'notes-petit-629c53.webp')}};if(sh.complete)go();else{sh.addEventListener('load',go);sh.addEventListener('error',go);setTimeout(go,1500)}addEventListener('load',()=>setTimeout(()=>['vert-63584b.webp','rouge-59b352.webp'].forEach(n=>{(new Image).src=window.IMGU+n}),1500));document.readyState==='complete'?v():addEventListener('load',v)})()</script></body></html>
