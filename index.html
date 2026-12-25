@@ -7,7 +7,12 @@
 <meta property="og:description" content="Notes, histoires et parfumeurs de plus de 200 parfums. Livraison incluse, paiement à la livraison.">
 <meta property="og:image" content="https://maisonnparfums.com/Promo-min.webp">
 <script>/* anciens téléphones (iPhone avant iOS 15.4, vieux Android) : ce qui leur manque pour afficher la page */
-(function(){var d=document,D=function(o,k,f){if(!o[k])Object.defineProperty(o,k,{value:f,writable:true,configurable:true})};
+(function(){var d=document,ER='';addEventListener('error',function(e){if(!ER&&e.message&&!/^Script error/.test(e.message))ER=String(e.message)},true);
+/* prévient Operis : modèle du téléphone et cause seulement, une fois par visite */
+var PN=function(){try{if(!/(^|\.)maisonnparfums\.com$/.test(location.hostname)||navigator.webdriver)return;var u=navigator.userAgent,m;if(/bot|crawl|spider|preview|externalhit|lighthouse|headless/i.test(u))return;try{if(sessionStorage.getItem('mn-pn'))return;sessionStorage.setItem('mn-pn','1')}catch(_){}
+var a=(m=u.match(/(iPhone|iPad)[^)]*? OS (\d+)[_.]?(\d*)/))?m[1]+' iOS '+m[2]+(m[3]?'.'+m[3]:''):(m=u.match(/Android (\d+)/))?'Android '+m[1]+((m=u.match(/Chrome\/(\d+)/))?', Chrome '+m[1]:''):/Windows/.test(u)?'Windows':/Macintosh/.test(u)?'Mac':'Autre';
+var o=/Instagram/.test(u)?'instagram':/FBAN|FBAV|FB_IAB/.test(u)?'facebook':/TikTok|musical_ly|Bytedance/i.test(u)?'tiktok':'',x=new XMLHttpRequest;x.open('POST','https://lxohrgqfvoawowfzeyjn.supabase.co/rest/v1/rpc/site_panne');x.setRequestHeader('content-type','application/json');x.setRequestHeader('apikey','sb_publishable_Zf57rLdedu63TxdGMbXk6Q_QklQA6A2');x.send(JSON.stringify({p:{a:a,o:o,c:ER.slice(0,160)||'Page vide'}}))}catch(_){}};
+var D=function(o,k,f){if(!o[k])Object.defineProperty(o,k,{value:f,writable:true,configurable:true})};
 D(Object,'hasOwn',function(o,k){return Object.prototype.hasOwnProperty.call(o,k)});
 D(Array.prototype,'findLastIndex',function(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return i;return-1});
 D(Array.prototype,'findLast',function(f,t){var i=this.findLastIndex(f,t);return i<0?undefined:this[i]});
@@ -22,7 +27,7 @@ P.show=function(){this.open=true};
 P.close=function(){if(!X(this)||!this.open)return;this.open=false;if(this._f){this._f.remove();this._f=null}try{this._a&&this._a.focus({preventScroll:true})}catch(_){}this.dispatchEvent(new Event('close'))};
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){var l=d.querySelectorAll('dialog[open]');if(l.length)l[l.length-1].close()}})}
 /* si la page ne démarre pas, le client peut quand même commander sur WhatsApp */
-addEventListener('load',function(){setTimeout(function(){var g=d.getElementById('grid');if(!g||g.children.length)return;g.style.display='block';g.innerHTML='<div style="text-align:center;padding:18px 6px"><p>لم تظهر العطور على هاتفك. أرسل لنا رسالة على واتساب وسنسجل طلبك.</p><p lang="fr" dir="ltr">Les parfums ne s’affichent pas sur votre téléphone. Écrivez-nous sur WhatsApp, nous prenons votre commande.</p><p style="margin-top:12px"><a class="btn wa" href="https://wa.me/message/XBAEH7R22AOGI1">WhatsApp</a></p></div>'},3000)})})();</script>
+addEventListener('load',function(){setTimeout(function(){var g=d.getElementById('grid');if(!g||g.children.length)return;PN();g.style.display='block';g.innerHTML='<div style="text-align:center;padding:18px 6px"><p>لم تظهر العطور على هاتفك. أرسل لنا رسالة على واتساب وسنسجل طلبك.</p><p lang="fr" dir="ltr">Les parfums ne s’affichent pas sur votre téléphone. Écrivez-nous sur WhatsApp, nous prenons votre commande.</p><p style="margin-top:12px"><a class="btn wa" href="https://wa.me/message/XBAEH7R22AOGI1">WhatsApp</a></p></div>'},1500)})})();</script>
 <script>/* Pixel Meta et Clarity : seulement sur le site */if(/(^|\.)maisonnparfums\.com$/.test(location.hostname)){
 
     (function(c,l,a,r,i,t,y){
