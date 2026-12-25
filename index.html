@@ -133,7 +133,6 @@ footer{padding-block:18px;color:var(--soft);font-size:13px}.nv{display:flex;gap:
 </style>
 <section id="pack"><div class="in"><h2 data-t="mypack">Mon pack</h2><p id="left" role="status"></p><div class="act ready"><button class="btn ghost" data-pk="homme"></button><button class="btn ghost" data-pk="femme"></button></div><div id="tray"></div>
 <div class="act"><a class="btn order" href="#parfums"></a><button class="btn ghost" id="clear" data-t="clear">Vider</button></div></div></section>
-<section id="faq" class="in"></section>
 <section id="commande" class="in"><h2 data-t="ftitle">Livraison</h2><form id="f" class="form" novalidate>
 <label><span data-t="fname">Nom complet</span><input id="fn" autocomplete="name" aria-describedby="e-fn"><small id="e-fn"></small></label>
 <div class="two"><label><span data-t="fphone">Téléphone</span><input id="fp" type="tel" autocomplete="tel" dir="ltr" placeholder="06 00 00 00 00" aria-describedby="e-fp"><small id="e-fp"></small></label>
@@ -142,6 +141,7 @@ footer{padding-block:18px;color:var(--soft);font-size:13px}.nv{display:flex;gap:
 <label><span data-t="faddr">Adresse</span><input id="fa" autocomplete="street-address" aria-describedby="e-fa"><small id="e-fa"></small></label>
 <small id="e-pack" role="alert"></small><button class="btn" id="go" data-t="fgo">Confirmer la commande</button></form>
 <div id="done" hidden tabindex="-1"><h3 id="dt"></h3><p id="dp"></p><pre id="dx"></pre><a class="btn wa" id="dw" target="_blank" rel="noopener" data-t="fwa"></a></div></section>
+<section id="faq" class="in"></section>
 <footer class="in"><p data-t="legal"></p><p style="margin-top:8px"><a href="ar-parfums.html" lang="ar" style="color:inherit">دليل العطور</a> · <a href="parfums.html" lang="fr" style="color:inherit">Guide des parfums</a></p></footer>
 
 <style>
@@ -219,7 +219,7 @@ dialog{border:0;padding:0;width:min(100%,560px);max-width:100%;max-height:90vh;m
 #faq{padding-block:20px 6px}#faq h2{text-align:center;margin-bottom:6px}#faq details{border-top:1px solid var(--line);max-width:560px;margin:auto}#faq summary{cursor:pointer;font-weight:600;padding:12px 0}#faq details p{padding-bottom:12px;color:var(--soft)}
 </style>
 <style>/* Cartes « studio » : flacon Maison N et ses notes, sans aucune image en plus */
-#grid{grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:10px}
+#grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .card .pic{height:auto!important;aspect-ratio:1/1;display:block;container-type:inline-size;background:radial-gradient(52% 58% at 50% 42%,#fff 18%,#fff0 100%),linear-gradient(#0000 68%,#0000000f 74%,#0000 80%),linear-gradient(var(--st),var(--st))}
 .homme{--st:#d8e2dd}.femme{--st:#e8dadb}.niche{--st:#e6dfd0}
 .card .pic::after{inset:auto 12% 9%;height:9%;background:radial-gradient(22% 42% at 50% 50%,#1d160f8c,#0000),radial-gradient(50% 50% at 50% 40%,#1d160f3d,#0000)}
@@ -228,7 +228,10 @@ dialog{border:0;padding:0;width:min(100%,560px);max-width:100%;max-height:90vh;m
 .card .pic .g1{--s:60px;--y0:25px;left:9%}.card .pic .g2{--s:51px;--y0:25px;left:57%}.card .pic .g3{--s:31px;--y0:18px;left:74%;z-index:4}
 @supports(width:1cqw){.card .pic .g1{--s:35cqw;--y0:14.500cqw}.card .pic .g2{--s:30cqw;--y0:14.500cqw}.card .pic .g3{--s:18cqw;--y0:10.500cqw}}
 .card .txt{padding:9px 10px 2px}.card .txt b{margin-top:2px}.card .txt em{display:block;font-size:12px;line-height:1.35;font-style:normal;color:var(--soft);margin-top:2px}
-.card .add{margin:7px 8px 8px;min-height:40px;font-size:14px}.card{contain-intrinsic-size:auto 290px}
+.card .add{margin:7px 8px 8px;min-height:40px;font-size:14px}.card{contain-intrinsic-size:auto 250px}
+@media(max-width:699px){.card .txt{padding:7px 7px 1px}.card .txt small{font-size:11px;line-height:1.35;display:block}.card .txt b{font-size:13.500px;line-height:1.25}.card .txt em{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card .pic>i:not(.ing){font-size:9.500px;padding:2px 5px;inset-block-start:4px;inset-inline-start:4px;z-index:5}.card .add{margin:6px 6px 7px;min-height:40px;font-size:13px;padding-inline:4px}}
+/* « Commander » bouge toutes les 3 secondes, seulement quand le pack est complet */
+@keyframes appel{0%,72%,100%{transform:none}76%{transform:scale(1.06) rotate(-2.500deg)}81%{transform:scale(1.06) rotate(2.500deg)}86%{transform:scale(1.06) rotate(-2deg)}91%{transform:scale(1.04) rotate(1.500deg)}}#buy.live{animation:glow 1.9s infinite,appel 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#buy.live{animation:none}}
 @media(min-width:700px){#grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}}
 </style>
 <div id="bar"><a href="#pack"><span id="cnt"></span><span id="dots"></span></a>
